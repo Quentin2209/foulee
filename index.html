@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f5f8">
+  <meta name="description" content="Votre carnet de course et de musculation, privé et disponible hors ligne.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Foulée">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Foulée — Carnet sportif</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#accueil" aria-label="Foulée, accueil">
+        <span class="brand-mark">f.</span>
+        <span>foulée<span class="brand-period">.</span></span>
+      </a>
+      <nav class="top-nav" aria-label="Navigation principale">
+        <button class="top-nav-item active" data-page="accueil">Accueil</button>
+        <button class="top-nav-item" data-page="courses">Courses</button>
+        <button class="top-nav-item" data-page="statistiques">Statistiques</button>
+        <button class="top-nav-item" data-page="musculation">Musculation</button>
+      </nav>
+      <span class="privacy-pill"><span class="privacy-dot"></span> Privé</span>
+    </header>
+
+    <main id="main-content">
+      <section id="view-accueil" class="view active" aria-labelledby="welcome-title">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow" id="today-label"></p>
+            <h1 id="welcome-title">On avance, <span>à votre rythme.</span></h1>
+          </div>
+          <button class="avatar" data-page="parametres" aria-label="Ouvrir les paramètres">F</button>
+        </div>
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="hero-kicker">VOTRE CARNET SPORTIF</span>
+            <h2>Chaque séance<br>compte.</h2>
+            <p>Un espace à vous pour suivre le chemin parcouru et construire la suite.</p>
+            <button class="button button-light" data-action="new-run">Ajouter une course <span>↗</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-sun"></div><div class="art-track"></div>
+            <span class="art-shoe">↗</span>
+          </div>
+        </div>
+        <section class="coach-panel glass-card" aria-labelledby="coach-title">
+          <div class="coach-panel-head">
+            <div class="coach-mark" aria-hidden="true">✦</div>
+            <div>
+              <p class="eyebrow">COACH IA · OPENAI</p>
+              <h2 id="coach-title">Votre cap pour les deux prochaines semaines</h2>
+            </div>
+            <button class="text-button coach-settings-link" data-page="parametres">Configurer <span>↗</span></button>
+          </div>
+          <div id="coach-result" class="coach-result"></div>
+          <div class="coach-panel-footer">
+            <p id="coach-status" role="status">Conseils à la demande, à partir de vos séances récentes. L’IA nécessite une connexion.</p>
+            <button id="generate-coach" class="button button-primary"><span>✦</span> Préparer mon programme</button>
+          </div>
+        </section>
+        <div class="section-heading">
+          <div><p class="eyebrow">EN UN COUP D’ŒIL</p><h2>Votre activité</h2></div>
+          <button class="text-button" data-page="statistiques">Tout voir <span>→</span></button>
+        </div>
+        <div class="metric-grid" id="dashboard-metrics"></div>
+        <div class="section-heading recent-heading">
+          <div><p class="eyebrow">VOTRE PARCOURS</p><h2>Dernières séances</h2></div>
+          <button class="text-button" data-page="courses">Historique <span>→</span></button>
+        </div>
+        <div id="dashboard-recent" class="session-list"></div>
+        <div class="tip-card"><span class="tip-icon">✳</span><p><strong>La régularité avant tout.</strong><br>Une séance après l’autre, vous construisez quelque chose de solide.</p></div>
+      </section>
+
+      <section id="view-courses" class="view" aria-labelledby="runs-title">
+        <div class="page-heading">
+          <div><p class="eyebrow">VOTRE HISTORIQUE</p><h1 id="runs-title">Courses</h1><p class="subtitle">Toutes vos sorties, au même endroit.</p></div>
+          <button class="button button-primary" data-action="new-run"><span class="plus">＋</span><span class="desktop-label">Nouvelle course</span><span class="mobile-label">Ajouter</span></button>
+        </div>
+        <div class="toolbar">
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="run-search" type="search" placeholder="Rechercher une séance" aria-label="Rechercher une course"></label>
+          <select id="run-filter" class="select-control" aria-label="Filtrer les courses">
+            <option value="all">Toutes</option><option value="ef">Endurance</option><option value="fractionne">Fractionné</option><option value="tempo">Tempo</option><option value="sortie-longue">Sortie longue</option><option value="autre">Autre</option>
+          </select>
+        </div>
+        <div id="run-count" class="list-caption"></div>
+        <div id="run-list" class="session-list"></div>
+        <div id="run-empty" class="empty-state hidden"><span>◌</span><h3>Votre prochaine course commence ici.</h3><p>Ajoutez une sortie pour commencer à suivre votre progression.</p><button class="button button-primary" data-action="new-run">Ajouter une course</button></div>
+      </section>
+
+      <section id="view-statistiques" class="view" aria-labelledby="stats-title">
+        <div class="page-heading">
+          <div><p class="eyebrow">LES CHIFFRES RACONTENT</p><h1 id="stats-title">Statistiques</h1><p class="subtitle">Prenez le temps de voir tout le chemin parcouru.</p></div>
+          <select id="stats-period" class="select-control period-control" aria-label="Période des statistiques"><option value="week">Par semaine</option><option value="month" selected>Par mois</option><option value="year">Par année</option></select>
+        </div>
+        <div class="stats-summary" id="stats-summary"></div>
+        <div class="chart-card">
+          <div class="chart-heading"><div><p class="eyebrow">VOLUME</p><h2>Distance parcourue</h2></div><span class="chart-unit">Kilomètres</span></div>
+          <div class="chart-wrap"><canvas id="distance-chart" aria-label="Graphique de la distance parcourue" role="img"></canvas><div id="chart-empty" class="chart-empty hidden">Ajoutez vos courses pour voir votre évolution.</div></div>
+          <div id="chart-labels" class="chart-labels"></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-detail-card"><p class="eyebrow">RÉGULARITÉ</p><h3>Vos séances</h3><div id="stats-sessions"></div></article>
+          <article class="stat-detail-card"><p class="eyebrow">ALLURE MOYENNE</p><h3>Vos kilomètres</h3><div id="stats-pace"></div></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">DÉTAIL DE LA PÉRIODE</p><h2>Vos courses</h2></div></div>
+        <div id="stats-breakdown" class="breakdown-list"></div>
+      </section>
+
+      <section id="view-musculation" class="view" aria-labelledby="strength-title">
+        <div class="page-heading">
+          <div><p class="eyebrow">FORCE &amp; MOBILITÉ</p><h1 id="strength-title">Musculation</h1><p class="subtitle">Chaque répétition vous rapproche de votre objectif.</p></div>
+          <button class="button button-primary" data-action="new-strength"><span class="plus">＋</span><span class="desktop-label">Nouvelle séance</span><span class="mobile-label">Ajouter</span></button>
+        </div>
+        <div id="strength-summary" class="strength-summary"></div>
+        <div class="section-heading strength-list-heading"><div><p class="eyebrow">VOTRE CARNET</p><h2>Séances récentes</h2></div></div>
+        <div id="strength-list" class="strength-list"></div>
+        <div id="strength-empty" class="empty-state hidden"><span>◉</span><h3>La force se construit avec le temps.</h3><p>Notez vos exercices, séries et répétitions après chaque séance.</p><button class="button button-primary" data-action="new-strength">Ajouter une séance</button></div>
+      </section>
+
+      <section id="view-parametres" class="view" aria-labelledby="settings-title">
+        <div class="page-heading"><div><p class="eyebrow">VOTRE ESPACE</p><h1 id="settings-title">Paramètres</h1><p class="subtitle">Vos données vous appartiennent.</p></div></div>
+        <div class="settings-card">
+          <div class="settings-icon">↥</div><div><h2>Importer votre sauvegarde</h2><p>Chargez le fichier JSON de votre ancienne application. Vos courses seront ajoutées à votre historique.</p></div>
+          <label class="button button-primary file-button">Choisir un fichier<input id="import-file" type="file" accept=".json,application/json"></label>
+        </div>
+        <div class="settings-card">
+          <div class="settings-icon">↓</div><div><h2>Exporter mes données</h2><p>Téléchargez une copie de vos courses et séances de musculation pour les conserver ou les transférer.</p></div>
+          <button id="export-data" class="button button-secondary">Exporter en JSON</button>
+        </div>
+        <div class="settings-card coach-settings-card">
+          <div class="settings-icon">✦</div>
+          <div class="coach-settings-content">
+            <h2>Coach IA OpenAI</h2>
+            <p>Le coach analyse vos dernières semaines pour proposer un programme de course pour cette semaine et la suivante. L’API passe par votre Worker Cloudflare ; ne mettez jamais votre clé OpenAI dans l’application. Les requêtes OpenAI peuvent entraîner une facturation par le fournisseur.</p>
+            <div class="coach-config-grid">
+              <label class="field field-wide">Adresse HTTPS de votre Worker<input id="coach-endpoint" type="url" inputmode="url" placeholder="https://foulee-coach.votre-compte.workers.dev"></label>
+              <label class="field field-wide">Code privé du Worker<input id="coach-token" type="password" autocomplete="off" placeholder="Généré lors de la configuration Cloudflare"></label>
+              <label class="field">Jours disponibles par semaine<select id="coach-days"><option value="2">2 jours</option><option value="3">3 jours</option><option value="4">4 jours</option><option value="5">5 jours</option><option value="6">6 jours</option></select></label>
+              <label class="field">Objectif (facultatif)<input id="coach-goal" type="text" maxlength="160" placeholder="Ex. préparer un 10 km en juin"></label>
+            </div>
+            <button id="save-coach-settings" class="button button-secondary">Enregistrer la configuration</button>
+          </div>
+        </div>
+        <div class="settings-card about-card">
+          <div class="settings-icon">⌂</div><div><h2>Vos données, vos choix</h2><p>Vos séances restent sur cet appareil. Si vous demandez un programme au coach, seuls les résumés de course (dates, distances, durées, allures et efforts perçus), le nombre de séances de musculation récentes, vos jours disponibles et votre objectif sont transmis à votre Worker puis à OpenAI. Les commentaires, calories et fréquence cardiaque ne sont pas envoyés. Pensez à exporter vos données régulièrement.</p><span class="offline-label"><span class="privacy-dot"></span> Le carnet reste disponible hors ligne</span></div>
+        </div>
+        <p id="settings-message" class="settings-message" role="status"></p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button class="nav-item active" data-page="accueil"><span class="nav-icon">⌂</span><span>Accueil</span></button>
+      <button class="nav-item" data-page="courses"><span class="nav-icon">↗</span><span>Courses</span></button>
+      <button class="nav-item" data-page="statistiques"><span class="nav-icon">▥</span><span>Stats</span></button>
+      <button class="nav-item" data-page="musculation"><span class="nav-icon">◈</span><span>Muscu</span></button>
+      <button class="nav-item" data-page="parametres"><span class="nav-icon">•••</span><span>Plus</span></button>
+    </nav>
+  </div>
+
+  <dialog id="run-dialog" class="form-dialog">
+    <form id="run-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">CARNET DE COURSE</p><h2 id="run-dialog-title">Nouvelle course</h2></div><button type="button" class="close-button" data-close="run-dialog" aria-label="Fermer">×</button></div>
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <label class="field">Date<input name="date" type="date" required></label>
+        <label class="field">Type de séance<select name="type"><option value="ef">Endurance fondamentale</option><option value="fractionne">Fractionné / intervalles</option><option value="tempo">Tempo / seuil</option><option value="sortie-longue">Sortie longue</option><option value="autre">Autre</option></select></label>
+        <label class="field field-wide">Nom de la séance<input name="title" type="text" placeholder="Ex. Footing du parc"></label>
+        <label class="field regular-field">Distance (km)<input name="distance" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex. 5,2"></label>
+        <label class="field regular-field">Durée<input name="duration" type="text" inputmode="numeric" placeholder="hh:mm:ss ou mm:ss"></label>
+        <label class="field regular-field">Allure (min/km)<input name="pace" type="text" inputmode="numeric" placeholder="Ex. 5:30"></label>
+        <div class="interval-fields field-wide hidden">
+          <p class="interval-title">Structure du fractionné <span>La durée totale et l’allure moyenne sont facultatives.</span></p>
+          <div class="interval-grid">
+            <label class="field">Échauffement (min)<input name="warmup" type="number" min="0" step="1" placeholder="10"></label>
+            <label class="field">Répétitions<input name="reps" type="number" min="1" step="1" placeholder="6"></label>
+            <label class="field">Effort (min)<input name="work" type="number" min="0.1" step="0.1" placeholder="2"></label>
+            <label class="field">Récupération (min)<input name="recovery" type="number" min="0" step="0.1" placeholder="1"></label>
+            <label class="field field-wide">Retour au calme (min)<input name="cooldown" type="number" min="0" step="1" placeholder="10"></label>
+          </div>
+        </div>
+        <label class="field">Calories (kcal)<input name="calories" type="number" min="0" step="1" inputmode="numeric" placeholder="—"></label>
+        <label class="field">Fréquence cardiaque moyenne (bpm)<input name="heartRate" type="number" min="0" step="1" inputmode="numeric" placeholder="—"></label>
+        <label class="field">Cadence (pas/min)<input name="cadence" type="number" min="0" step="1" inputmode="numeric" placeholder="—"></label>
+        <label class="field">Effort perçu <span class="range-current" id="rpe-value">5 / 10</span><input name="rpe" type="range" min="0" max="10" value="5"></label>
+        <label class="field field-wide">Commentaire<textarea name="notes" rows="3" placeholder="Sensations, météo, parcours…"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="button button-secondary" data-close="run-dialog">Annuler</button><button type="submit" class="button button-primary">Enregistrer la course</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="strength-dialog" class="form-dialog strength-dialog">
+    <form id="strength-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">CARNET DE MUSCULATION</p><h2 id="strength-dialog-title">Nouvelle séance</h2></div><button type="button" class="close-button" data-close="strength-dialog" aria-label="Fermer">×</button></div>
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <label class="field">Date<input name="date" type="date" required></label>
+        <label class="field">Groupe musculaire<select name="focus"><option value="Corps complet">Corps complet</option><option value="Haut du corps">Haut du corps</option><option value="Bas du corps">Bas du corps</option><option value="Jambes">Jambes</option><option value="Dos">Dos</option><option value="Pectoraux">Pectoraux</option><option value="Épaules">Épaules</option><option value="Bras">Bras</option><option value="Abdominaux">Abdominaux</option><option value="Mobilité">Mobilité</option><option value="Autre">Autre</option></select></label>
+        <label class="field field-wide">Nom de la séance<input name="title" type="text" placeholder="Ex. Renforcement jambes"></label>
+        <label class="field">Durée (min)<input name="duration" type="number" min="0" step="1" placeholder="45"></label>
+        <label class="field">Effort perçu <span class="range-current" id="strength-rpe-value">5 / 10</span><input name="rpe" type="range" min="0" max="10" value="5"></label>
+      </div>
+      <div class="exercise-heading"><div><h3>Exercices</h3><p>Ajoutez les séries, répétitions et charges.</p></div><button type="button" id="add-exercise" class="button button-secondary small-button">＋ Exercice</button></div>
+      <div id="exercise-list" class="exercise-list"></div>
+      <label class="field strength-notes">Commentaire<textarea name="notes" rows="3" placeholder="Sensations, progression, variantes…"></textarea></label>
+      <div class="dialog-actions"><button type="button" class="button button-secondary" data-close="strength-dialog">Annuler</button><button type="submit" class="button button-primary">Enregistrer la séance</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

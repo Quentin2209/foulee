@@ -1,0 +1,7 @@
+name = "foulee-coach"
+main = "src/index.mjs"
+compatibility_date = "2026-12-14"
+
+[vars]
+APP_ORIGIN = "https://VOTRE-NOM.github.io"
+OPENAI_MODEL = "gpt-4o-mini"

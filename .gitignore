@@ -1,0 +1,6 @@
+foulee_sauvegarde.json
+.env
+.env.*
+worker/.dev.vars
+worker/.wrangler/
+node_modules/
