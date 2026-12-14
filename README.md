@@ -19,7 +19,7 @@ Le dépôt GitHub doit être public avec l’offre GitHub Free pour utiliser Pag
 
 Le coach est facultatif. Il nécessite un compte OpenAI avec l’accès API activé (l’usage de l’API peut être facturé) et un compte Cloudflare pour le Worker proxy. La clé OpenAI reste un secret dans Cloudflare; elle n’est jamais mise dans les fichiers du site.
 
-1. Après avoir déployé le site sur GitHub Pages, ouvrez `worker/wrangler.toml` et remplacez `APP_ORIGIN` par l’origine du site, sans chemin. Exemple : `https://mon-compte.github.io` (pas `https://mon-compte.github.io/mon-depot`).
+1. `worker/wrangler.toml` est déjà configuré pour l’origine Pages `https://quentin2209.github.io`. Si vous utilisez un domaine personnalisé, remplacez `APP_ORIGIN` par cette origine, sans chemin.
 2. Dans un terminal avec Node.js, placez-vous dans le dossier `worker`, puis lancez `npx wrangler login`.
 3. Créez un code privé long avec `openssl rand -hex 32`. Gardez-le confidentiel : vous le saisirez dans le Worker et dans l’application.
 4. Configurez les secrets et publiez le Worker :
